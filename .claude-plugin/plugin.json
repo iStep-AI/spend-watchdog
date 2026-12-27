@@ -1,7 +1,7 @@
 {
   "name": "spend-watchdog",
   "displayName": "iStep Spend Watchdog",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Find where your AI agent wastes money. Reads Claude Code, Codex or generic session logs and reports tokens and estimated cost by model and day, plus loops, retried errors, cache misses, big-model-for-small-job turns and runaway sessions, each with what to change. Free, by iStep.",
   "author": { "name": "iStep", "url": "https://istep.dev" },
   "homepage": "https://github.com/iStep-AI/spend-watchdog",

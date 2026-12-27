@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.3 (2026-12-27)
+- Packaging only: no Python bytecode in the skill folder (ClawHub rejects it). Same content as 0.1.2.
+
 ## 0.1.2 (2026-12-27)
 - Removed promotional sign-off from agent output (SKILL.md, report markdown and HTML). Tests and evals now assert it is absent.
 - Added a "What this skill touches" section to SKILL.md (files read and written, commands, network, environment).
