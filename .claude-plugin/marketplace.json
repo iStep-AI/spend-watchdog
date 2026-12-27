@@ -1,0 +1,8 @@
+{
+  "name": "istep-spend-watchdog",
+  "description": "iStep Spend Watchdog: find where your AI coding agent wastes money.",
+  "owner": { "name": "iStep", "url": "https://istep.dev" },
+  "plugins": [
+    { "name": "spend-watchdog", "source": "./", "description": "Reads your agent session logs and reports cost by model and day, plus loops, retried errors, cache misses and runaway sessions, each with what to change." }
+  ]
+}
