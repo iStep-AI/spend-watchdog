@@ -130,6 +130,6 @@ python3 -m unittest discover tests
 
 Offline, synthetic fixtures only (CI runs the same command): a true positive and a must-not-flag case for each detector, garbage-line robustness, pricing math, and a check that no prompt text reaches the report.
 
-MIT licensed. See [CHANGELOG](CHANGELOG.md) and [SECURITY](SECURITY.md). **Built by [iStep](https://istep.dev).**
+MIT licensed. See [CHANGELOG](CHANGELOG.md) and [SECURITY](SECURITY.md).
 
-Want iStep to set this up for your team? https://istep.dev/book?ref=istep-spend-watchdog
+Made by iStep (https://istep.dev). Free, MIT.

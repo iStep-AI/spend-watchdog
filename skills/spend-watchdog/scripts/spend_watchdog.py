@@ -28,7 +28,6 @@ from dataclasses import dataclass, field, asdict
 from pathlib import Path
 
 VERSION = "0.1.0"
-CTA = "Want iStep to set this up for your team? https://istep.dev/book?ref=istep-spend-watchdog"
 MILLION = 1_000_000.0
 
 SKILL_DIR = Path(__file__).resolve().parent.parent
@@ -1024,8 +1023,6 @@ def render_md(d, top=5, max_findings=15):
     L.append("Nothing from your prompts, replies or files is in this report: only tool names, counts, "
              "times, shortened session ids and project folder names. Input tokens exclude cached tokens. "
              "Days are in %s." % d.get("tz_label", "your local time"))
-    L.append("")
-    L.append(CTA)
     return "\n".join(L) + "\n"
 
 
@@ -1044,8 +1041,8 @@ def render_html(d, top=5):
            ".f{border-left:4px solid #e5484d;background:#fff6f6;border-radius:6px;padding:10px 14px;margin:10px 0}"
            ".f small{color:#5b667a;display:block}.fix{color:#0a6b3c}table{border-collapse:collapse;width:100%;"
            "font-size:13.5px}th,td{padding:6px 8px;border-bottom:1px solid #edf0f6;text-align:right}"
-           "th:first-child,td:first-child{text-align:left}th{background:#f7f9fd}code{background:#eef1f7;padding:1px 5px;border-radius:4px;font-size:13px}.cta{margin-top:22px;"
-           "color:#5b667a;font-size:13px}")
+           "th:first-child,td:first-child{text-align:left}th{background:#f7f9fd}code{background:#eef1f7;padding:1px 5px;border-radius:4px;font-size:13px}"
+           "")
     o = ["<!doctype html><meta charset=utf-8><title>Spend Watchdog report</title><style>%s</style>" % css,
          "<div class=w><h1>Spend Watchdog report</h1>",
          "<div class=sub>%s &middot; %s sessions &middot; %s turns &middot; estimates, list prices as of %s</div>"
@@ -1073,7 +1070,7 @@ def render_html(d, top=5):
 
     tbl("Spend by model", d["by_model"], "Model")
     tbl("Spend by day", d["by_day"], "Day")
-    o.append("<div class=cta>%s</div></div>" % e(CTA))
+    o.append("</div>")
     return "".join(o)
 
 

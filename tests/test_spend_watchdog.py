@@ -290,7 +290,7 @@ def analyze_unknown():
 
 
 class EndToEndTests(unittest.TestCase):
-    def test_report_has_no_content_and_ends_with_cta(self):
+    def test_report_has_no_content_and_no_promo_line(self):
         sessions = [fx.loop_tp(), fx.retry_tp(), fx.cache_tp()]
         with tempfile.TemporaryDirectory() as d, tempfile.TemporaryDirectory() as o:
             for s in sessions:
@@ -311,7 +311,9 @@ class EndToEndTests(unittest.TestCase):
             self.assertNotIn("pytest", blob)
         self.assertIn("## Top", md)
         self.assertTrue(md.index("## Top") < md.index("## Spend by model"))   # findings before tables
-        self.assertTrue(md.strip().endswith("https://istep.dev/book?ref=istep-spend-watchdog"))
+        for blob in (md, js, ht, buf.getvalue()):
+            self.assertNotIn("istep.dev/book", blob)
+            self.assertNotIn("Want iStep", blob)
         self.assertIn("estimates", md)
         data = json.loads(js)
         self.assertEqual(data["tool"], "istep-spend-watchdog")

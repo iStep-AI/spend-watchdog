@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 (2026-12-27)
+- Removed promotional sign-off from agent output (SKILL.md, report markdown and HTML). Tests and evals now assert it is absent.
+- Added a "What this skill touches" section to SKILL.md (files read and written, commands, network, environment).
+
 ## 0.1.1 (2026-12-27)
 - Prices rechecked against Anthropic's and OpenAI's pricing pages (2026-12-27): adds Claude Opus/Sonnet 5.5 and 5.6, Haiku 5.5, Fable and Mythos, and GPT-6 and GPT-5.x models. Opus 5.5 and Sonnet 5.5 were priced too high before, so estimates drop. Google and DeepSeek prices were not rechecked (see `checked` in pricing.json).
 - Small-model suggestion now points to Claude Haiku 5.5 and GPT-6 Luna.
