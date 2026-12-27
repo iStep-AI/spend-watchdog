@@ -115,7 +115,7 @@ Lines the parser does not understand are skipped, never fatal.
 
 ## Limits
 
-- **Dollar figures are estimates.** Prices are list prices as of the date in `pricing.json`; they change often. Check your provider's pricing page and override with `--prices`. A subscription plan (Claude Max, ChatGPT Plus) does not bill per token, so read the figures as "what this would cost at API prices".
+- **Dollar figures are estimates.** Prices are list prices as of the date in `pricing.json` (Anthropic and OpenAI rechecked 2026-12-27; Google and DeepSeek not rechecked, see its `checked` field); they change often. Check your provider's pricing page and override with `--prices`. A subscription plan (Claude Max, ChatGPT Plus) does not bill per token, so read the figures as "what this would cost at API prices".
 - Unknown models are counted in tokens and shown as "unknown price" until you add them with `--prices`.
 - Findings overlap (a loop can also be bloat). Treat the total as an upper bound, not a savings promise.
 - Waste is estimated from turn cost, not from your invoice. Cache write is priced at the 5-minute rate unless the log shows 1-hour writes.

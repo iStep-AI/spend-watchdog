@@ -162,7 +162,7 @@ def small_ok():
         s.turn(cw=1000, cr=80000, out=60, tools=[edit("/p/f%d.py" % i, "a", "b")])
     for i in range(14):    # big outputs are real thinking
         s.turn(cw=1000, cr=80000, out=3000, tools=[("Read", {"file_path": "/q/f%d.txt" % i}, False)])
-    h = Session("small-ok-0002", model="claude-haiku-4-5")
+    h = Session("small-ok-0002", model="claude-haiku-5-5")
     for i in range(14):    # already on the cheap model
         h.turn(cw=1000, cr=80000, out=60, tools=[("Read", {"file_path": "/r/f%d.txt" % i}, False)])
     return s, h
@@ -288,11 +288,11 @@ def build_demo(folder):
     s = S("a1b2c3d4-loop", "claude-opus-5-5", -1, 10)
     s.turn(cw=4000, cr=50000, out=300, tools=[bash("npm run build")])
     for _ in range(6):
-        s.turn(cw=800, cr=90000, out=250, tools=[bash("npm run build")])
+        s.turn(cw=800, cr=300000, out=250, tools=[bash("npm run build")])
     items.append(("shop-frontend", s))
     s = S("e5f6a7b8-retry", "claude-opus-5-5", -2, 15)
     for _ in range(5):
-        s.turn(cw=600, cr=110000, out=200, tools=[("Bash", {"command": "pytest tests/test_orders.py"}, True)])
+        s.turn(cw=600, cr=300000, out=200, tools=[("Bash", {"command": "pytest tests/test_orders.py"}, True)])
     items.append(("acme-api", s))
     s = S("c9d0e1f2-cache", "claude-sonnet-5-5", -3, 11)
     for _ in range(9):

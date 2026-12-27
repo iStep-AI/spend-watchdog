@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 (2026-12-27)
+- Prices rechecked against Anthropic's and OpenAI's pricing pages (2026-12-27): adds Claude Opus/Sonnet 5.5 and 5.6, Haiku 5.5, Fable and Mythos, and GPT-6 and GPT-5.x models. Opus 5.5 and Sonnet 5.5 were priced too high before, so estimates drop. Google and DeepSeek prices were not rechecked (see `checked` in pricing.json).
+- Small-model suggestion now points to Claude Haiku 5.5 and GPT-6 Luna.
+
 ## 0.1.0 (2026-12-27)
 - First release: the `spend-watchdog` skill.
 - Reads Claude Code transcripts, Codex CLI sessions and generic JSONL.

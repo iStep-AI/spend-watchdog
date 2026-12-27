@@ -75,8 +75,8 @@ class DetectorTests(unittest.TestCase):
         d = analyze([fx.cache_tp()])
         self.assertEqual(kinds(d), ["cache-miss"])
         f = d["findings"][0]
-        # 5 rebuilt turns beyond the first, each 50k tokens at (cache write 6.25 - cache read 0.50) per M
-        self.assertAlmostEqual(f["waste_usd"], 5 * 50000 * (6.25 - 0.50) / 1e6, places=3)
+        # 5 rebuilt turns beyond the first, each 50k tokens at (Opus 5.5 cache write 5.00 - cache read 0.20) per M
+        self.assertAlmostEqual(f["waste_usd"], 5 * 50000 * (5.00 - 0.20) / 1e6, places=3)
 
     def test_cache_miss_must_not_flag(self):
         self.assertEqual(kinds(analyze([fx.cache_ok()])), [])
@@ -239,18 +239,20 @@ class PricingTests(unittest.TestCase):
 
     def test_small_numbers(self):
         t = sw.Turn("s", "p", dt.datetime.now(UTC), "claude-sonnet-5-5", 1000, 500, 0, 10000, "claude")
-        self.assertAlmostEqual(self.p.turn_cost(t), (1000 * 3.0 + 500 * 15.0 + 10000 * 0.30) / 1e6, places=9)
+        self.assertAlmostEqual(self.p.turn_cost(t), (1000 * 2.0 + 500 * 10.0 + 10000 * 0.10) / 1e6, places=9)
 
     def test_one_hour_cache_write(self):
         t = sw.Turn("s", "p", dt.datetime.now(UTC), "claude-sonnet-5-5", 0, 0, 1_000_000, 0, "claude",
                     cw1h=1_000_000)
-        self.assertAlmostEqual(self.p.turn_cost(t), 6.0, places=6)   # 2x input price
+        self.assertAlmostEqual(self.p.turn_cost(t), 4.0, places=6)   # 2x input price (Sonnet 5.5: $2)
 
     def test_prefix_and_family_matching(self):
         self.assertEqual(self.p.lookup("claude-sonnet-4-5-20250929")["input"], 3.0)
         self.assertEqual(self.p.lookup("anthropic/claude-haiku-4-5")["input"], 1.0)
         self.assertEqual(self.p.lookup("claude-opus-4-1-20250805")["input"], 15.0)   # older, pricier opus
-        self.assertEqual(self.p.lookup("claude-opus-5-5")["input"], 5.0)
+        self.assertEqual(self.p.lookup("claude-opus-5-5")["input"], 4.0)
+        self.assertEqual(self.p.lookup("claude-opus-5-20260101")["input"], 5.0)        # Opus 5 is pricier than 5.5
+        self.assertEqual(self.p.lookup("claude-haiku-5-5")["input"], 0.10)
         self.assertEqual(self.p.lookup("GPT-5-mini-2025")["input"], 0.25)            # longest prefix wins
         self.assertEqual(self.p.lookup("gpt-5.1")["input"], 1.25)                    # family prefix
         self.assertEqual(self.p.lookup("gemini-2.5-flash-lite-preview")["input"], 0.10)
