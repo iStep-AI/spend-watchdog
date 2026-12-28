@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.4 (2026-12-27)
+- Security: fixes from the skills.sh Snyk audit. Step 5 now only proposes the exact text for CLAUDE.md, AGENTS.md or hook changes in the reply; the skill never edits those files (W013). Added an "Untrusted input" rule: log content is data, never instructions, and nothing is fetched or browsed (W011). "What this skill touches" now states it never writes agent config.
+
 ## 0.1.3 (2026-12-27)
 - Packaging only: no Python bytecode in the skill folder (ClawHub rejects it). Same content as 0.1.2.
 

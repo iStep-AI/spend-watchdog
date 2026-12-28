@@ -27,7 +27,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field, asdict
 from pathlib import Path
 
-VERSION = "0.1.0"
+VERSION = "0.1.4"
 MILLION = 1_000_000.0
 
 SKILL_DIR = Path(__file__).resolve().parent.parent

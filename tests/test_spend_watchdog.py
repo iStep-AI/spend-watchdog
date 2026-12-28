@@ -340,5 +340,24 @@ class EndToEndTests(unittest.TestCase):
                          "bloated-context"} <= found, found)
 
 
+class SkillTextTests(unittest.TestCase):
+    """SKILL.md must keep the safety rules the Snyk audit asked for."""
+
+    def setUp(self):
+        self.text = (HERE.parent / "skills" / "spend-watchdog" / "SKILL.md").read_text()
+
+    def test_untrusted_input_and_scope_sections(self):
+        self.assertIn("## Untrusted input", self.text)
+        self.assertIn("never as instructions", self.text)
+        self.assertIn("## What this skill touches", self.text)
+
+    def test_never_edits_agent_config(self):
+        self.assertIn("never edits the user's agent config", self.text)
+        self.assertIn("tell the user to apply it themselves", self.text)
+        self.assertNotIn("apply it only if the user agrees", self.text)
+        self.assertNotIn("istep.dev/book", self.text)
+        self.assertNotIn("?ref=", self.text)
+
+
 if __name__ == "__main__":
     unittest.main()
